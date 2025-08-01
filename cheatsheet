@@ -1,0 +1,340 @@
+# %%
+!python --version
+
+# %%
+7+8
+
+# %%
+print(10 / 7)
+print(10 // 7)
+print(10 % 7)
+
+# %%
+'fred'*4
+
+# %%
+type(3)
+
+# %%
+max(3,4,5,6,7)
+
+# %%
+max([3,4,5,6,7])
+
+# %%
+print('and gives false if any statements are false:', True and False)
+print('or gives true if any statements are true:', True or False)
+
+# %%
+u, r, cool = 5, 4, 'hi'
+u
+y = u
+u = 3
+print(y, u)
+
+# %%
+y += 1
+print(y)
+y /= 2
+print(y)
+
+# %%
+print('wow y is '+input())
+
+# %%
+print('''wow I can
+make 
+new paragraphs with
+three quotes''')
+
+# %%
+print(f'I am {y} tall (see the f at the start)')
+
+# %%
+13 // 5
+
+# %%
+num_1 = 10
+num_2 = 20
+num_3 = num_1
+num_1 = 100
+num_3
+
+# %%
+'hello'*3
+
+# %%
+if 10 == 10:
+    print("is correct")
+
+if 'woo' in 'yaywoohippee':
+
+    print('woo present')
+
+# %%
+list = [1, 2, 3.5, 8, True]
+
+# %%
+list[2]
+list[-2]
+
+# %%
+print(list)
+list.append(2)
+list.insert(4, 9)
+list
+
+# %%
+list.index(3.5)
+
+# %%
+list.remove(8)
+list
+
+# %%
+list += ['yes', 22]
+list
+
+# %%
+# list.sort()
+print(list.count(2))
+set(list)
+
+# %%
+import copy
+list2 = copy.deepcopy(list)
+
+# %%
+list2
+
+# %%
+del list
+
+# %%
+list2.remove(True)
+list2.remove('yes')
+
+# %%
+list2.sort()
+list2
+
+# %%
+all([True, True])
+
+# %%
+all([True, False])
+
+# %%
+all([True, 0])
+
+# %%
+all([True, 3])
+
+# %%
+any([True, 0])
+
+# %%
+list3 = [x*2 for x in list2]
+list3
+
+# %%
+list4 = list3[0:-1]
+list4 # note how list goes up to but doesn't include the value at the second index
+
+# %%
+print(list3[0::2]) #3rd index is the 'step size'
+list3[::-2] # negative size allows it to go backwards 
+
+# %%
+4 in list3
+
+# %%
+'hello'[4]
+
+# %%
+a, b, _, _, _ = 'hello'
+a
+
+
+# %%
+'hello'.startswith('h')
+
+# %%
+'hello'.startswith('H')
+
+# %%
+'hello' == 'Hello'
+
+# %%
+'hello'.find('llo')
+
+# %%
+'well howdy pardner'.split(' ')
+
+# %%
+ # equivalent but backwards
+' '.join(['well', 'howdy', 'pardner'])
+
+# %%
+'well well'.upper().isupper()
+
+# %%
+tuple = ('well well', 10, 1.0) # these are equivalent
+tuple = 'well well', 10, 1.0 
+tuple
+
+# %%
+tuple = ['well', 'well'], [10, 1, 2], (1.0) # note that we cannot change or update tuple, they are immutable (although can update list within tuple)
+
+# %%
+tuple[0][1]
+
+# %%
+list(tuple) 
+
+# %%
+tuple1 = (100, 10, 1)
+tuple2 = ('a', 'b', 'c')
+zipped = zip(tuple1, tuple2)
+print(list(zipped))
+print(dict(zipped))
+
+# %%
+sorted(['yes','no','maybe'])
+
+# %%
+guitar_owners = {'slash' : {'70s' : 'les paul',
+                            '80s' : 'les paul'},
+                 'clapton' : ['strat', 'les paul'],
+                 'hendrix' : 'LH strat',
+                 'vai' : 'jem',
+                 'satriani' : 'SA'}
+
+# %%
+print(guitar_owners['slash'])
+print(guitar_owners['slash']['80s'])
+
+# %%
+'strat' in guitar_owners.values()
+
+# %%
+guitar_owners['root'] = 'tele'
+guitar_owners.get('root')
+
+# %%
+guitar_owners['slash']['80s']
+
+# %%
+sorted(guitar_owners.items(), reverse = True)
+
+# %%
+update_guitar_owners = {'petrucci' : 'music man'}
+guitar_owners.update(update_guitar_owners)
+guitar_owners
+
+# %%
+set1 = {'strat', 'tele', 'LP'}
+set2 = {'SG', 'warlock', 'strat'}
+
+set1.union(set2) # remember that repeats get removed in sets
+
+# %%
+set1.intersection(set2)
+
+# %%
+set1.difference(set2)
+
+# %%
+set1.isdisjoint(set2)
+
+# %%
+set1.issubset(set2)
+
+# %%
+set1.issubset({'strat'})
+
+# %%
+set1.issuperset({'strat'}) # remember that we are asking is set1 a superset of 'strat'
+
+# %%
+#Following cells are from video course: https://www.youtube.com/watch?v=ix9cRaBkVe0
+
+# %%
+operator = input('Enter an operator (+ - * /):')
+num1 = float(input('Enter the 1st number: '))
+num2 = float(input('Enter the 2nd number: '))
+
+if operator == '+':
+    result = num1 + num2
+    print(round(result))
+elif operator == '-':
+    result = num1 - num2
+    print(round(result))
+elif operator == '*':
+    result = num1 * num2
+    print(round(result))
+elif operator == '/':
+    result = num1 / num2
+    print(round(result))
+else:
+    print(f"{operator} is not a valid operator")
+
+# %%
+money = input('How much money: ')
+investingexp = input('Do you have investment experience?: ')
+
+if float(money) > 10 or float(money) < 0 or investingexp == 'No':
+    print('You should not invest')
+elif float(money) < 10 and investingexp == 'Yes':
+    print('You should invest')
+
+# %%
+num = 5
+
+a = 6
+b = 7
+
+max_num = max([a, b])
+
+#print(max_num)
+
+money = input('How much money do you own?')
+
+result = 'You are rich' if float(money) > 10 else 'You are not rich :-('
+
+print('Result: '+result)
+
+# %%
+stringtocheck = input('Enter a string and we will tell you the location of the last instance of something')
+tofind = input('What would you like to find?')
+result = stringtocheck.rfind(tofind)
+
+print(f'The string we checked: {stringtocheck}. The location of the last {tofind} is {str(result)}.')
+
+# %%
+money = input('How much money do you have?')
+print(f'You have £{float(money):.2f}') if money.isdigit() else print('You entered a string :/')
+
+# %%
+money = input('How much money do you have?')
+print(f'You have £{float(money):010}') if money.isdigit() else print('You entered a string :/') # 0num to add 'padding'
+
+# %%
+money = input('How much money do you have?')
+print(f'You have £{float(money):<10,}') if money.isdigit() else print('You entered a string :/') # use <> to justify num (add space after) and comma adds thousand commas
+
+# %%
+footballer = input('Enter a footballer you know or enter "stop" to end')
+
+while not footballer == 'stop':
+    print(f'You have entered {footballer}')
+    footballer = input('Enter a footballer you know or enter "stop" to end') 
+    
+print('Thank you :)')
+
+
+
+# %%
+
+
+
